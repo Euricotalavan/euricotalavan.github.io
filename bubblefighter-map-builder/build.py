@@ -24,4 +24,23 @@ if community and community.get('lesson'):
  l=community['lesson'];img=h(l['src'],quote=True);doc=h(l['docs'],quote=True)
  guide=f'''<section id="native-library" class="snapshots" aria-labelledby="library-title"><p class="eyebrow">GET STARTED · BETA 1 RC2</p><h2 id="library-title">第一次導入原生地圖庫？</h2><div class="lesson-layout"><div><p>開編輯器，按 <strong>建圖教學 → 課前｜導入原生地圖庫</strong>。前兩關的提示卡也能回到這裡。</p><p><strong>已有離線物件庫：</strong>選擇含 <code>catalogue.sqlite</code>、<code>models/</code>、<code>textures/</code> 的那一層。儲存工程並重開，用教學給的範例 ID 搜尋，確認右欄出現模型。</p><p><strong>只有遊戲客戶端：</strong>若另有可信的相容讀包工具，使用「從線上 / 單機地圖擷取」選來源與圖層。讀進一張圖不等於建立全庫。</p><a class="button" href="{doc}">圖文步驟與疑難排解 ↗</a></div><a href="{img}" aria-label="放大課前教學截圖"><img src="{img}" alt="RC2 的課前教學，分為選擇離線物件庫與唯讀地圖擷取兩條路徑" width="{int(l['width'])}" height="{int(l['height'])}" loading="lazy"></a></div></section>'''
  html=html.replace('<section id="snapshots"',guide+'<section id="snapshots"',1).replace('<a href="#verification">驗證說明</a>','<a href="#native-library">導入教學</a>',1)
+# Include the two map tours on each rebuild, without altering the release feed.
+tours='''<section id="maps" aria-labelledby="maps-title">
+  <div class="maps-heading"><div><p class="eyebrow">MAP SHOWCASE</p><h2 id="maps-title">節慶地圖導覽</h2></div><p>兩張原創競技地圖 · 點進去看動線與近景</p></div>
+  <div class="showcase">
+    <a class="show-tile" href="maps/lantern-court/">
+      <img src="maps/lantern-court/images/cover.webp" width="760" height="427" decoding="async" alt="花燈與年貨攤環繞中央醒獅鼓台">
+      <div><span>新春市集</span><h3>醒獅花燈街</h3><p>從獅堂登上鼓台，沿著年貨攤繞到另一側。</p><strong>逛花燈街 <i aria-hidden="true">→</i></strong></div>
+    </a>
+    <a class="show-tile" href="maps/snowbell/">
+      <img src="maps/snowbell/images/cover.webp" width="760" height="451" decoding="async" alt="許願樹後的雙層木造烘焙坊和鐘樓">
+      <div><span>冬日小鎮</span><h3>雪鈴烘焙坊</h3><p>進店穿堂，從兩側折返梯上樓看街景。</p><strong>走進烘焙坊 <i aria-hidden="true">→</i></strong></div>
+    </a>
+  </div>
+  <p class="show-note">圖像為 Blender 模型預覽與平面示意，不是遊戲實機截圖。</p>
+</section>'''
+if html.count('<section class="current-strip"') != 1:
+ raise ValueError('Current build block missing')
+marker=html.index('</section>',html.index('<section class="current-strip"'))+len('</section>')
+html=(html[:marker]+tours+html[marker:]).replace('<nav aria-label="主要導覽">','<nav aria-label="主要導覽"><a href="#maps">地圖導覽</a>',1)
 (S/'index.html').write_text(html,'utf-8',newline='\n');print(f'Built {len(rows)} release entries')
