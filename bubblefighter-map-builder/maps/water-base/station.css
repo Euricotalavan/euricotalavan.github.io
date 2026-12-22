@@ -1,0 +1,38 @@
+/* Water Base: the same tour controls, with a layer-specific key beside each plan. */
+body.water {
+  --paper:#f5f9f8;
+  --deep:#103d50;
+  --ink:#102f37;
+  --mute:#415f66;
+  --accent:#006786;
+  --gilt:#ffe29b;
+  --rule:#cfdfdf;
+  --pin:#005775;
+}
+.water .banner::after{background:linear-gradient(0deg,#031e29dc,transparent 57%),linear-gradient(55deg,#04253653,transparent 49%)}
+.water .level-panel{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(250px,1fr);overflow:hidden;background:var(--deep);color:#fff;border-radius:12px;align-items:center}
+.water .board,.water .board .view{border-radius:0}
+.water .board .view{display:block;aspect-ratio:3/2}
+.water .key{padding:clamp(18px,2.5vw,32px)}
+.water .key h3{font:700 clamp(19px,2vw,25px)/1.38 var(--sans);color:var(--gilt)}
+.water .key ol{list-style:none;counter-reset:step;display:grid;gap:clamp(10px,1.35vw,19px);margin:20px 0 0;padding:0}
+.water .key li{counter-increment:step;position:relative;padding-left:35px;line-height:1.6;font-size:15px;color:#e6f5f7}
+.water .key li::before{content:counter(step);position:absolute;left:0;top:.1em;display:grid;place-items:center;width:23px;height:23px;font:bold 12px/1 var(--sans);border-radius:50%;background:#fff6d6;color:var(--deep)}
+.water .key strong{display:block;color:#fff;font-size:16px}
+.water .pin{background:var(--pin);box-shadow:0 1px 6px #06252fe0;border-color:#fff6d6;z-index:1}
+.track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.track path{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:#00364bba;stroke-width:12}
+.track .trail-dots{stroke:#fff6d6;stroke-width:5;stroke-dasharray:9 13}
+@media(max-width:980px){
+  .water .level-panel{grid-template-columns:minmax(0,1fr)}
+  .water .key{padding:20px 22px 25px}
+  .water .key ol{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media(max-width:620px){
+  .water .key{padding:16px}
+  .water .key ol{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+  .water .key li{font-size:14px;padding-left:30px}
+  .water .key strong{display:inline;margin-right:.6em;font-size:15px}
+  .water .key li::before{width:21px;height:21px;top:.14em}
+  .water .pin{width:22px;height:22px;font-size:11px}
+}

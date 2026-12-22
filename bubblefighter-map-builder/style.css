@@ -10,13 +10,15 @@
 .maps-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}
 .maps-heading>p,.show-note{color:var(--muted);font-size:13px;margin:0}
 .maps-heading h2{margin:8px 0 0;font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-1px}
-.showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 .show-tile{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s,border-color .18s}
 .show-tile:is(:hover,:focus-visible){border-color:#82a6ec;box-shadow:0 10px 24px #1e385310}
 .show-tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .show-tile>div{padding:21px 24px 23px;flex:1;display:flex;flex-direction:column;align-items:start}
 .show-tile>div>span{font-weight:700;letter-spacing:.1em;font-size:12px;color:#a13921}
 .show-tile:nth-child(2)>div>span{color:#14665e}
+.show-tile:nth-child(3)>div>span{color:#116389}
+@media(min-width:671px) and (max-width:950px){.show-tile>div{padding:16px}.showcase .show-tile h3{font-size:21px}}
 .show-tile h3{font-size:24px;line-height:1.35;letter-spacing:0;margin:4px 0}
 .show-tile p{font-size:14px;color:#536878;margin:0 0 12px}
 .show-tile strong{font-size:14px;color:var(--blue);margin-top:auto}
